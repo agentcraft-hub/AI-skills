@@ -1,5 +1,7 @@
 # Interactive UI checks
 
+Apply [user review](full.md) before authoring automation or executing checks. If review is pending, stop at the current decision. Keep all actions within approved case scope.
+
 This is a step within the current QA task. Keep the same rule, case and run IDs. Return control to the calling workflow after the check. Do not start a second full cycle.
 
 ## 1. Decide whether a live check adds evidence
@@ -24,7 +26,7 @@ Apply [UI checks](../references/ui.md). Capture a baseline, find the current con
 
 On mismatch check relevant console errors and request methods, sanitized paths and statuses if available. Distinguish server response, rendering, stale state and test setup as hypotheses. Collect minimum safe evidence, such as a redacted screenshot or a short text observation with step, build and timestamp. Never attach raw headers, storage or private logs. Use [defect reporting](defects.md) for confirmed discrepancies.
 
-After each finding ask what untested behavior could change the conclusion. Perform the smallest new low-risk check within scope, such as reloading after save. Limit automatic expansion to two additional checks per original case. Stop on repeated evidence, uncertainty about side effects or scope changes. For anything remaining, propose a check only when it addresses a concrete gap. Include reason, expected signal and prerequisite. Recommend durable automation for repeated, deterministic high-value coverage. Do not write new scripts on a manual-only request.
+After each finding ask what untested behavior could change the conclusion. Within an approved case, perform the smallest verification needed for its stated outcome, such as reloading after save. Propose new cases for approval before performing them. Stop on repeated evidence, uncertainty about side effects or scope changes. For anything remaining, propose a check only when it addresses a concrete gap. Include reason, expected signal and prerequisite. Recommend durable automation for repeated, deterministic high-value coverage. Do not write new scripts on a manual-only request.
 
 ## 4. Return evidence
 

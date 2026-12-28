@@ -1,5 +1,7 @@
 # Regression and release
 
+Apply [user review](full.md) before authoring automation or executing checks. If review is pending, stop at the current decision. Keep all actions within approved case scope.
+
 For authorized regression execution, use the [browser step](browser.md) for missing critical UI evidence. For reporting only, identify the gap and propose the smallest verification without running it.
 
 Map changed rules, interfaces and shared dependencies to affected roles and case IDs. Select direct paths, failure paths, neighboring consumers and a smoke check for critical journeys. Explain exclusions. For selection only, return the ordered subset. For execution use [Manual](manual.md) or [Automation](automation.md) as needed.

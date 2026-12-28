@@ -1,6 +1,6 @@
 {
   "name": "qa",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "One QA skill for requirements, interactive browser checks, manual and automated testing, defect reports and release decisions.",
   "author": {
     "name": "AgentCraft Hub"

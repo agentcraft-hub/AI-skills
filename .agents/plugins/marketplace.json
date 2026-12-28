@@ -1,0 +1,17 @@
+{
+  "name": "sst-ai-skills",
+  "plugins": [
+    {
+      "name": "sst-qa",
+      "source": {
+        "source": "local",
+        "path": "./plugins/common/sst-qa"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

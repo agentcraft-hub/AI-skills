@@ -1,8 +1,0 @@
-{
-  "name": "cm-be-bff-web",
-  "description": "Skills specific to cm-be-bff-web: JasperReports report and external integration scaffolding.",
-  "version": "0.2.1",
-  "author": {
-    "name": "SST Development Team"
-  }
-}

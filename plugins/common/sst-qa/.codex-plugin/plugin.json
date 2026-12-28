@@ -1,0 +1,9 @@
+{
+  "name": "sst-qa",
+  "version": "1.0.0",
+  "description": "One QA skill for requirements, manual and automated testing, defect reports and release decisions.",
+  "author": {
+    "name": "SST Development Team"
+  },
+  "skills": "./skills/"
+}

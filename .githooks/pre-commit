@@ -162,6 +162,14 @@ bump_plugin() {
     return 1
   fi
 
+  local codex="${dir}/.codex-plugin/plugin.json"
+  if git cat-file -e ":${codex}" 2>/dev/null; then
+    if ! git diff --quiet -- "${codex}" || [[ "$(git show ":${codex}" | read_version)" != "${staged}" ]]; then
+      err "Align and stage both manifests for ${dir} before bumping."
+      return 1
+    fi
+    set_version "${codex}" "${new}"
+  fi
   set_version "${manifest}" "${new}"
   echo "${LOG_PREFIX} ${dir##*/}: ${staged} -> ${new}" \
     "(${base}: ${base_version})"

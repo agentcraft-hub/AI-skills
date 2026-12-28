@@ -1,3 +1,6 @@
+import {execFileSync} from "node:child_process"
+import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from "node:fs"
+import {tmpdir} from "node:os"
 import assert from 'node:assert/strict'
 import {readFileSync, readdirSync} from 'node:fs'
 import {resolve, sep} from 'node:path'
@@ -36,8 +39,30 @@ function visit(path) {
 }
 const main = resolve(skill,'SKILL.md')
 assert.match(read(main),/^---\nname: qa\ndescription: [^\n]+\n---/)
-for (const name of ['full','design','manual','automation','defects','release'])
+for (const name of ['full','design','manual','automation','defects','release','browser'])
   assert.ok(read(main).includes('(workflows/'+name+'.md)'),name)
 visit(main)
 for (const file of files.filter(p => p.endsWith('.md'))) assert.ok(seen.has(file),file)
-console.log('OK: two catalogs, one plugin, one skill, six routes, '+seen.size+' reachable documents')
+console.log('OK: two catalogs, one plugin, one skill, seven routes, '+seen.size+' reachable documents')
+
+for (const name of ['full','manual','automation','defects','release']) {
+  assert.ok(read(resolve(skill,'workflows',name+'.md')).includes('(browser.md)'),name)
+}
+const sandbox = mkdtempSync(resolve(tmpdir(),'sst-qa-'))
+try {
+  const probe = (path='') => JSON.parse(execFileSync(process.execPath,
+    [resolve(skill,'scripts/browser-check.mjs')],
+    {cwd:sandbox,env:{...process.env,PATH:path},encoding:'utf8'}))
+  assert.equal(probe().next,'check-host-tools-and-project-runner')
+  const bin = resolve(sandbox,'node_modules','.bin')
+  mkdirSync(bin,{recursive:true})
+  const cli = resolve(bin,process.platform==='win32'?'playwright-cli.cmd':'playwright-cli')
+  writeFileSync(cli,'not a real executable',{mode:0o755})
+  const found = probe(bin)
+  assert.equal(found.projectCli,cli)
+  assert.equal(found.pathCli,cli)
+  assert.equal(found.launchVerified,false)
+  console.log('OK: browser handoffs and read-only CLI inventory')
+} finally {
+  rmSync(sandbox,{recursive:true,force:true})
+}

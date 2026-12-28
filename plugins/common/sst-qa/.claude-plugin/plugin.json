@@ -1,7 +1,7 @@
 {
   "name": "sst-qa",
-  "version": "1.0.0",
-  "description": "One QA skill for requirements, manual and automated testing, defect reports and release decisions.",
+  "version": "1.1.0",
+  "description": "One QA skill for requirements, interactive browser checks, manual and automated testing, defect reports and release decisions.",
   "author": {
     "name": "SST Development Team"
   }

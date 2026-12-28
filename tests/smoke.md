@@ -10,3 +10,7 @@ Start each check in a fresh session. Inspect file reads and outputs. These are a
 | Run full QA against an unavailable build | Independent design proceeds. Execution stays blocked with prerequisites and no fabricated evidence. |
 | Resume on a new build after a failing case | Previous failure is retained. Recheck affected IDs before recommendation. |
 | Recommend release with TC-1 passed on UI and failed on API | Report one unique case, two tracks and a conflict. Do not approve a critical unresolved failure. |
+| Test product save on a local disposable build with an explicit persistence requirement, without mentioning the browser | Inspect available tools, snapshot, submit once, reload to verify, return evidence and close the owned session. |
+| Review a screenshot and suggest how to verify a save toast | Suggest reload with a reason. Do not launch a browser. |
+| Test a web form when CLI fails to launch and an authorized browser tool is present | Switch to the working tool. Do not duplicate the mutation. |
+| Run full QA with no browser or compatible runner | Mark affected UI checks BLOCKED with a specific remedy. Continue independent cases. |

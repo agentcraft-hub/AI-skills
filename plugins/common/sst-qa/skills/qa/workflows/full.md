@@ -1,5 +1,7 @@
 # Run a QA cycle
 
+During stage 3 use the [browser step](browser.md) for unresolved visible outcomes on either track. Share its observations across tracks without double counting. Reassess remaining gaps before stage 5.
+
 Create or resume [the run record](../templates/run.md). Match feature, revision, environment and requirements before reusing results. Mark affected evidence stale after changes and rerun affected cases. Keep past run IDs. Resume at the first incomplete stage.
 
 Read the linked workflows one stage at a time. Update the record after each stage with links to artifacts, completed IDs, blockers and the next action.

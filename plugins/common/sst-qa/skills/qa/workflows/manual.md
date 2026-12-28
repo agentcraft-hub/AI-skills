@@ -1,5 +1,7 @@
 # Manual and exploratory testing
 
+For an in-scope web execution or exploratory session, use the [browser step](browser.md) to perform the actions directly. A case-writing request alone never triggers execution.
+
 Start with supplied cases when available. Otherwise apply [test design](../references/design.md) and use [case rows](../templates/cases.md). Use deterministic fixtures and one independently verifiable goal per case. Call out missing expected results rather than guessing.
 
 For execution, verify build, environment, role and fixture state. Perform each action using available authorized tools, compare expected and observed results and record evidence for each case. Reset disposable state between cases. If a human must inspect something, provide a runnable handoff and leave the case NOT_RUN or BLOCKED as appropriate.

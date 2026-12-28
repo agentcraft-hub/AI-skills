@@ -36,3 +36,9 @@ Execution needs the relevant application, credentials and project test dependenc
 ## Migration to marketplace 3
 
 This breaking change retires all 13 former plugins. SST QA covers testing. It does not provide the old scaffolding, framework guides or review commands. In consuming repositories, remove retired entries ending in `@sst-ai-skills` from Claude's enabledPlugins and enable `sst-qa@sst-ai-skills` where appropriate. Check scripts that hardcode plugin paths. No consumer repository is changed here. Keep a checkout of the previous revision if those workflows are still required.
+
+## Automatic browser checks in 1.1
+
+“Test the save flow on our local test build” is enough. During execution, QA checks whether the screen can resolve a coverage gap, looks for existing tools, interacts with the app and returns evidence to the original case. After a success toast it may check persistence by reloading. It suggests follow-ups when a gap needs new permissions or higher-risk actions. A planning request never opens the browser.
+
+The plugin bundles a read-only Node inventory script. Use a trusted Playwright CLI with a compatible browser, a host browser tool such as Playwright MCP, or an existing project runner. Nothing is silently installed. Missing tools block only the affected checks. See [browser workflow](plugins/common/sst-qa/skills/qa/workflows/browser.md).

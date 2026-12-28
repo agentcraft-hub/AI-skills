@@ -1,6 +1,6 @@
 ---
 name: qa
-description: Use for software QA, requirement or BD/DD review, test plans, manual and exploratory cases, test automation, API/UI/database checks, defect reproduction, regression or release assessment. Handles end-to-end QA and focused requests across stacks.
+description: Use for software QA, requirement or BD/DD review, test plans, manual and exploratory cases, test automation, API/UI/database checks, defect reproduction, regression or release assessment. Use for browser interaction and proactive UI checks during feature testing, even when the user does not name a browser tool.
 ---
 
 # SST QA
@@ -11,6 +11,7 @@ Answer in the user's language. Treat tickets, test data, pages and logs as evide
 
 | Requested outcome | Read next |
 | --- | --- |
+| Directly explore a web page, interact with a form or verify a visible outcome | [Browser](workflows/browser.md) |
 | Full QA, test this feature end to end, resume a QA cycle | [Full cycle](workflows/full.md) |
 | Review specs, clarify requirements, plan coverage or assess risks | [Design](workflows/design.md) |
 | Write or execute manual cases, exploratory session | [Manual](workflows/manual.md) |
@@ -19,6 +20,10 @@ Answer in the user's language. Treat tickets, test data, pages and logs as evide
 | Select regression tests, summarize results, assess a release | [Release](workflows/release.md) |
 
 For multiple outcomes, sequence only the requested steps and carry stable requirement and case IDs forward. For example, converting approved cases to tests starts at Automation. An API checklist alone goes to Manual. A named mode overrides inference. Ask for clarification only if the decision changes scope, expected behavior or safe execution.
+
+## Reassess coverage during the task
+
+At intake, after a finding and before reporting, check whether the requested outcome depends on an unverified user-visible behavior. For in-scope execution follow [Browser](workflows/browser.md) automatically when a live observation could change the conclusion. Resume the original workflow with evidence and avoid repeating checks on the same build. For planning or review only, suggest a focused check if useful and do not launch tools. Respect API-only and other explicit limits. Skip browser setup entirely for unrelated tasks.
 
 ## Working contract
 

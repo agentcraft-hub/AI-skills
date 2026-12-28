@@ -38,3 +38,9 @@ Plugin không cài sẵn framework. Để chạy test cần ứng dụng, môi t
 ## Chuyển sang marketplace 3
 
 Bản này gỡ 13 plugin cũ. SST QA không cung cấp lại lệnh tạo mã, review code và tài liệu framework trước đây. Trong repo sử dụng Claude Code, gỡ các mục cũ có đuôi `@sst-ai-skills` trong enabledPlugins, sau đó bật `sst-qa@sst-ai-skills` nếu cần. Kiểm tra các script dùng đường dẫn plugin cũ. Thay đổi này không sửa repo khác. Giữ bản checkout trước khi chuyển đổi nếu vẫn cần chức năng cũ.
+
+## AI tự kiểm tra UI từ bản 1.1
+
+Bạn chỉ cần yêu cầu “Kiểm thử chức năng lưu sản phẩm trên bản local”. Khi cần xác minh giao diện, AI tự kiểm tra công cụ, thao tác trên trang rồi trả bằng chứng về đúng test case. Ví dụ, sau khi thấy thông báo lưu thành công, AI có thể tải lại trang để kiểm tra dữ liệu còn hay không. Nếu bạn chỉ yêu cầu viết test case, AI chỉ đề xuất bước kiểm tra cần thiết.
+
+Plugin có script Node để dò công cụ cục bộ. AI ưu tiên Playwright CLI nếu có trình duyệt tương thích, có thể dùng Playwright MCP hoặc framework sẵn có của dự án. AI không tự cài thêm phần mềm. Khi thiếu điều kiện, AI nêu cách xử lý và tiếp tục các case độc lập. Xem [quy trình trình duyệt](plugins/common/sst-qa/skills/qa/workflows/browser.md).

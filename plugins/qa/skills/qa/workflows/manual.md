@@ -1,5 +1,7 @@
 # Manual and exploratory testing
 
+Apply [user review](full.md) before authoring automation or executing checks. If review is pending, stop at the current decision. Keep all actions within approved case scope.
+
 For an in-scope web execution or exploratory session, use the [browser step](browser.md) to perform the actions directly. A case-writing request alone never triggers execution.
 
 Start with supplied cases when available. Otherwise apply [test design](../references/design.md) and use [case rows](../templates/cases.md). Use deterministic fixtures and one independently verifiable goal per case. Call out missing expected results rather than guessing.

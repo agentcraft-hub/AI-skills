@@ -66,3 +66,13 @@ try {
 } finally {
   rmSync(sandbox,{recursive:true,force:true})
 }
+
+const cycle = read(resolve(skill,'workflows/full.md'))
+const sections = [...cycle.matchAll(/^## \d+\. (.+)$/gm)].map(m => m[1])
+assert.deepEqual(sections.slice(1), ['WAIT_REQUIREMENTS','WAIT_CASES','APPROVED'])
+assert.equal(cycle.match(/End the turn here/g)?.length,2)
+for (const name of ['manual','browser','automation','defects','release'])
+  assert.ok(read(resolve(skill,'workflows',name+'.md')).includes('[user review](full.md)'),name)
+for (const state of sections.slice(1))
+  assert.ok(read(resolve(skill,'templates/run.md')).includes(state), state)
+console.log('OK: review order, stops, workflow references and run record')

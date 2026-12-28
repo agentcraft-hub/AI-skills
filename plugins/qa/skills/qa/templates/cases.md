@@ -1,4 +1,6 @@
-# Cases
+# Cases — revision … based on requirements …
+
+Review status • changes since prior revision • proposed actions and test environment • execution status NOT_RUN
 
 | Case ID | Rule / source | Risk | Layer / owner | Preconditions and data | Steps | Observable expected result | Cleanup |
 | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -1,11 +1,11 @@
 {
-  "name": "sst-ai-skills",
+  "name": "agentcraft-skills",
   "plugins": [
     {
-      "name": "sst-qa",
+      "name": "qa",
       "source": {
         "source": "local",
-        "path": "./plugins/common/sst-qa"
+        "path": "./plugins/qa"
       },
       "policy": {
         "installation": "AVAILABLE",

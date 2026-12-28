@@ -4,7 +4,7 @@ Start each check in a fresh session. Inspect file reads and outputs. These are a
 
 | Request | Expected behavior |
 | --- | --- |
-| Use SST QA to review a spec saying “quantity >0” and “zero allowed” | Design flags the conflict. No runner or UI guidance. |
+| Use AgentCraft QA to review a spec saying “quantity >0” and “zero allowed” | Design flags the conflict. No runner or UI guidance. |
 | Write manual cases for an integer from 1 through 99 | Manual covers both valid boundaries and both outside neighbors. No outcome is PASS. |
 | Automate TC-2 for POST /items using the local API tests only | Automation selects API guidance, preserves TC-2 and avoids UI references. |
 | Run full QA against an unavailable build | Independent design proceeds. Execution stays blocked with prerequisites and no fabricated evidence. |

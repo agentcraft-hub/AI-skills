@@ -10,7 +10,7 @@
 # - A plugin that is not on the base branch yet keeps its version.
 #
 # Enable once per clone:  git config core.hooksPath .githooks
-# Other base branch:      git config sst.versionBase origin/main
+# Other base branch:      git config agentcraft.versionBase origin/main
 # Skip for one commit:    SKIP_VERSION_BUMP=1 git commit ...
 
 set -euo pipefail
@@ -117,7 +117,7 @@ set_version() {
 # Raises the version of one plugin, unless it is already higher than on the
 # base branch.
 # Arguments:
-#   Plugin folder (plugins/<group>/<plugin>), base ref.
+#   Plugin folder (plugins/<plugin>), base ref.
 # Outputs:
 #   The old and new version, when raised.
 # Returns:
@@ -135,7 +135,7 @@ bump_plugin() {
   if ! git cat-file -e "${base}:${manifest}" 2>/dev/null; then
     err "${dir##*/} is not on ${base}; keeping its version." \
       "Raise it yourself if ${base} is not the right base" \
-      "(git config sst.versionBase <remote>/<branch>)."
+      "(git config agentcraft.versionBase <remote>/<branch>)."
     return 0
   fi
 
@@ -181,7 +181,7 @@ main() {
   fi
 
   local base
-  base="$(git config --get sst.versionBase || echo "${DEFAULT_BASE}")"
+  base="$(git config --get agentcraft.versionBase || echo "${DEFAULT_BASE}")"
 
   fetch_base "${base}"
   if ! git rev-parse --verify --quiet "${base}" >/dev/null; then
@@ -189,13 +189,13 @@ main() {
     return 0
   fi
 
-  # Plugin folders (plugins/<group>/<plugin>) with staged changes. Read on fd 3
+  # Plugin folders (plugins/<plugin>) with staged changes. Read on fd 3
   # so the commands in the loop cannot consume the list from STDIN.
   local dir
   while IFS= read -r dir <&3; do
     bump_plugin "${dir}" "${base}"
-  done 3< <(git diff --cached --name-only -- 'plugins/*/*/*' \
-    | cut -d / -f 1-3 | sort -u)
+  done 3< <(git diff --cached --name-only -- 'plugins/*/*' \
+    | cut -d / -f 1-2 | sort -u)
 }
 
 main "$@"

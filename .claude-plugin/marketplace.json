@@ -1,14 +1,14 @@
 {
-  "name": "sst-ai-skills",
-  "version": "3.0.0",
-  "description": "SST QA workflows for manual and automated software testing.",
+  "name": "agentcraft-skills",
+  "version": "4.0.0",
+  "description": "AgentCraft QA workflows for manual and automated software testing.",
   "owner": {
-    "name": "SST Development Team"
+    "name": "AgentCraft Hub"
   },
   "plugins": [
     {
-      "name": "sst-qa",
-      "source": "./plugins/common/sst-qa",
+      "name": "qa",
+      "source": "./plugins/qa",
       "description": "One QA skill for requirements, manual and automated testing, defect reports and release decisions.",
       "category": "development"
     }

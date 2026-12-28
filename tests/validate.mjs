@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('..', import.meta.url)))
 const read = path => readFileSync(path, 'utf8')
 const json = path => JSON.parse(read(path))
-const root = './plugins/common/sst-qa'
+const root = './plugins/qa'
 const skill = resolve(root, 'skills/qa')
 const files = readdirSync('plugins', {recursive:true}).map(p => resolve('plugins', p))
 assert.deepEqual(files.filter(p => p.endsWith(sep+'SKILL.md')), [resolve(skill,'SKILL.md')])
@@ -19,13 +19,13 @@ const [claude,codex] = manifests.map(json)
 assert.equal(claude.version, codex.version)
 assert.match(claude.version,/^\d+\.\d+\.\d+$/)
 assert.equal(codex.skills,'./skills/')
-for (const manifest of [claude,codex]) assert.equal(manifest.name,'sst-qa')
+for (const manifest of [claude,codex]) assert.equal(manifest.name,'qa')
 for (const path of ['.claude-plugin/marketplace.json','.agents/plugins/marketplace.json']) {
   const catalog = json(path)
-  assert.equal(catalog.name,'sst-ai-skills')
+  assert.equal(catalog.name,'agentcraft-skills')
   assert.equal(catalog.plugins.length,1)
   const [entry] = catalog.plugins
-  assert.equal(entry.name,'sst-qa')
+  assert.equal(entry.name,'qa')
   assert.equal(entry.source.path ?? entry.source,root)
 }
 const seen = new Set()
@@ -48,7 +48,7 @@ console.log('OK: two catalogs, one plugin, one skill, seven routes, '+seen.size+
 for (const name of ['full','manual','automation','defects','release']) {
   assert.ok(read(resolve(skill,'workflows',name+'.md')).includes('(browser.md)'),name)
 }
-const sandbox = mkdtempSync(resolve(tmpdir(),'sst-qa-'))
+const sandbox = mkdtempSync(resolve(tmpdir(),'qa-'))
 try {
   const probe = (path='') => JSON.parse(execFileSync(process.execPath,
     [resolve(skill,'scripts/browser-check.mjs')],
